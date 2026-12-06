@@ -9,17 +9,16 @@ on:
 
 jobs:
   build:
-    # Em vez de "ubuntu-latest", use "self-hosted" e/ou labels da sua VM
-    runs-on: [self-hosted, linux, vm-local]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Run a one-line script
-        run: echo "Rodando na VM: $(hostname)"
+        run: echo "Rodando no ambiente: $(hostname)"
 
       - name: Run a multi-line script
         run: |
           echo "Diretorio de trabalho: $(pwd)"
-          echo "Adicione aqui os comandos de build, teste ou deploy na VM."
+          echo "Adicione aqui os comandos de build, teste ou deploy."
